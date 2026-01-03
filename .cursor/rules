@@ -1,0 +1,156 @@
+# Portfolio Website Development Rules
+
+## Core Principles
+
+### UI/UX Excellence
+- **Avoid AI-generated aesthetics**: Create designs that feel human, authentic, and intentional
+- **Micro-interactions**: Add subtle, purposeful animations that enhance user experience, not distract
+- **Consistent spacing**: Use a systematic spacing scale (4px, 8px, 16px, 24px, 32px, 48px, 64px)
+- **Typography hierarchy**: Establish clear visual hierarchy with font sizes, weights, and line heights
+- **Color palette**: Use a limited, cohesive color palette (max 5-7 colors) with proper contrast ratios
+- **Whitespace**: Embrace whitespace - don't overcrowd elements
+- **Accessibility**: Ensure WCAG AA compliance (minimum 4.5:1 contrast ratio, keyboard navigation, semantic HTML)
+
+### Data Architecture
+- **Modular data**: All portfolio data (projects, skills, experience, personal info) must be in a single TypeScript file
+- **Data location**: Create `app/data/portfolio-data.ts` for all content
+- **Type safety**: Define proper TypeScript interfaces/types for all data structures
+- **Separation of concerns**: Data should be completely separate from components and presentation logic
+
+### Component Structure
+- **Component organization**: Break down pages into smaller, reusable components
+- **File structure**: Each component should have its own file in appropriate directories
+- **Component naming**: Use PascalCase for component files and exports
+- **Single responsibility**: Each component should have one clear purpose
+- **Composition over duplication**: Create reusable components (Button, Card, Section, etc.)
+
+### File Organization
+```
+app/
+├── components/
+│   ├── ui/              # Reusable UI components (Button, Card, etc.)
+│   ├── sections/        # Page sections (Hero, About, Projects, Contact)
+│   └── layout/          # Layout components (Header, Footer, Navigation)
+├── data/
+│   └── portfolio-data.ts # All portfolio content data
+├── lib/                 # Utility functions
+├── types/               # TypeScript type definitions
+└── [page files]
+```
+
+## Code Quality Standards
+
+### TypeScript
+- **Strict typing**: No `any` types - use proper types or `unknown` with type guards
+- **Interface definitions**: Define interfaces for all props, data structures, and function parameters
+- **Type exports**: Export types from a central `types/` directory when shared
+
+### React/Next.js Best Practices
+- **Server components by default**: Use Server Components unless interactivity is needed
+- **Client components**: Only mark components as `'use client'` when necessary (state, effects, event handlers)
+- **Performance**: Optimize images with Next.js Image component, lazy load when appropriate
+- **SEO**: Use proper semantic HTML, meta tags, and structured data
+
+### Styling Guidelines
+- **Tailwind CSS**: Use Tailwind utility classes, prefer composition over custom CSS
+- **Responsive design**: Mobile-first approach with proper breakpoints (sm, md, lg, xl)
+- **Dark mode**: Implement proper dark mode support using Tailwind's dark: modifier
+- **Custom CSS**: Only use custom CSS for complex animations or when Tailwind is insufficient
+- **CSS variables**: Use CSS variables for theme colors and consistent theming
+
+### Component Patterns
+- **Props interface**: Always define TypeScript interfaces for component props
+- **Default props**: Use default parameters or defaultProps for optional props
+- **Error boundaries**: Handle errors gracefully
+- **Loading states**: Implement proper loading states for async operations
+
+## Design Anti-Patterns to Avoid
+
+### Don't Do This:
+- ❌ Overuse of gradients, shadows, or effects
+- ❌ Generic stock-photo-like layouts
+- ❌ Excessive animations or parallax effects
+- ❌ Cluttered interfaces with too many elements
+- ❌ Inconsistent spacing or typography
+- ❌ Poor color contrast
+- ❌ Non-semantic HTML (div soup)
+- ❌ Hardcoded data in components
+- ❌ Monolithic component files (1000+ lines)
+
+### Do This Instead:
+- ✅ Subtle, purposeful design elements
+- ✅ Unique, personal touches that reflect the individual
+- ✅ Smooth, performant animations that enhance UX
+- ✅ Clean, organized layouts with clear hierarchy
+- ✅ Consistent design system
+- ✅ Accessible color choices
+- ✅ Semantic HTML5 elements
+- ✅ Data-driven components using portfolio-data.ts
+- ✅ Small, focused, reusable components
+
+## Implementation Guidelines
+
+### When Creating Components:
+1. **Check if component exists**: Look for reusable components before creating new ones
+2. **Component size**: Keep components under 200 lines when possible
+3. **Extract logic**: Move complex logic to utility functions or custom hooks
+4. **Props validation**: Use TypeScript for prop validation, not runtime checks
+5. **Documentation**: Add JSDoc comments for complex components
+
+### When Adding Data:
+1. **Single source of truth**: Always add/update data in `app/data/portfolio-data.ts`
+2. **Type definitions**: Update types in `app/types/` when adding new data structures
+3. **Data structure**: Keep data flat and simple, avoid deep nesting
+4. **Validation**: Ensure data matches TypeScript interfaces
+
+### When Styling:
+1. **Design system**: Follow established spacing, color, and typography scales
+2. **Responsive**: Test on mobile (375px), tablet (768px), and desktop (1920px)
+3. **Dark mode**: Always test both light and dark modes
+4. **Performance**: Avoid layout shifts, optimize images, minimize CSS
+
+## Code Review Checklist
+
+Before considering code complete:
+- [ ] All data is in `portfolio-data.ts`, not hardcoded in components
+- [ ] Components are properly split into separate files
+- [ ] TypeScript types are defined and used correctly
+- [ ] No `any` types used
+- [ ] Responsive design works on all breakpoints
+- [ ] Dark mode is properly implemented
+- [ ] Accessibility standards are met
+- [ ] Code is clean, readable, and follows conventions
+- [ ] No console.logs or debug code left behind
+- [ ] Images are optimized and use Next.js Image component
+
+## Example Component Structure
+
+```typescript
+// app/components/sections/Projects.tsx
+import { projects } from '@/app/data/portfolio-data';
+import { ProjectCard } from '@/app/components/ui/ProjectCard';
+
+export function Projects() {
+  return (
+    <section id="projects" className="py-24">
+      <div className="container mx-auto px-4">
+        <h2 className="text-3xl font-bold mb-12">Projects</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+```
+
+## Final Notes
+
+- **Quality over speed**: Take time to create polished, thoughtful designs
+- **User experience first**: Every design decision should improve user experience
+- **Maintainability**: Write code that's easy to understand and modify
+- **Consistency**: Follow established patterns throughout the codebase
+- **Testing**: Manually test all interactions and responsive breakpoints
+
